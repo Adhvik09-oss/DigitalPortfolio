@@ -1,0 +1,206 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --color-bg: #08070d;
+  --color-surface: #110f1a;
+  --color-surface-2: #171423;
+  --color-border: #241f33;
+  --color-text: #ece9f7;
+  --color-muted: #9b95b3;
+  --color-dim: #857da0;
+  --color-accent: #c77dff;
+  --color-accent-2: #7c5cff;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: #0a0a0f;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-accent);
+}
+
+.text-gradient {
+  background: linear-gradient(120deg, var(--color-accent), var(--color-accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.grain {
+  background-image: radial-gradient(var(--color-border) 0.6px, transparent 0.6px);
+  background-size: 22px 22px;
+}
+
+@keyframes blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+.cursor-blink {
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+.float {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes scan {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+
+/* ---------------------------------------------------------------------- */
+/* Boot intro                                                              */
+/* ---------------------------------------------------------------------- */
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: var(--color-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+.intro--leave {
+  opacity: 0;
+  transform: scale(1.02);
+  pointer-events: none;
+}
+.intro__scan {
+  position: absolute;
+  inset: -20% 0 auto 0;
+  height: 40%;
+  background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--color-accent) 10%, transparent), transparent);
+  animation: scan 2.6s linear infinite;
+}
+.intro__inner {
+  position: relative;
+  width: min(92vw, 460px);
+  font-family: var(--font-mono);
+}
+.intro__log {
+  min-height: 150px;
+  font-size: 12.5px;
+  line-height: 1.9;
+  color: var(--color-muted);
+}
+.intro__line--id { color: var(--color-text); }
+.intro__line--ok { color: var(--color-accent); }
+.intro__cursor {
+  display: inline-block;
+  color: var(--color-accent);
+  animation: blink 0.9s step-end infinite;
+}
+.intro__bar {
+  margin-top: 20px;
+  height: 2px;
+  background: var(--color-border);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.intro__fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-accent-2), var(--color-accent));
+  transition: width 0.15s linear;
+}
+.intro__pct {
+  margin-top: 10px;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--color-dim);
+}
+
+/* ---------------------------------------------------------------------- */
+/* Custom cursor                                                           */
+/* ---------------------------------------------------------------------- */
+.has-custom-cursor,
+.has-custom-cursor * {
+  cursor: none !important;
+}
+.cursor-glow,
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 300;
+  pointer-events: none;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  will-change: transform;
+}
+.cursor-glow {
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  background: var(--color-accent);
+  box-shadow: 0 0 16px 4px color-mix(in srgb, var(--color-accent) 60%, transparent);
+}
+.cursor-ring {
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  border: 1px solid color-mix(in srgb, var(--color-accent) 50%, transparent);
+  transition: width 0.18s ease, height 0.18s ease, margin 0.18s ease, background 0.18s ease;
+}
+.cursor-ring.is-active {
+  width: 54px;
+  height: 54px;
+  margin: -27px 0 0 -27px;
+  background: color-mix(in srgb, var(--color-accent) 12%, transparent);
+}
+@media (pointer: coarse) {
+  .cursor-glow,
+  .cursor-ring {
+    display: none;
+  }
+}
+
+.caret {
+  display: inline-block;
+  width: 0.5ch;
+  margin-left: 2px;
+  border-right: 2px solid var(--color-accent);
+}
+.caret--idle {
+  animation: blink 1s step-end infinite;
+}
