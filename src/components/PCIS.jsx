@@ -1,5 +1,6 @@
 import Section from "./Section";
 import { pcis } from "../data";
+import EvidenceOfLearning from "./EvidenceOfLearning";
 
 export default function PCIS() {
   return (
@@ -14,6 +15,7 @@ export default function PCIS() {
           <p className="text-muted leading-relaxed">{pcis.goal}</p>
         </div>
       </div>
+      <EvidenceOfLearning />
     </Section>
   );
 }
